@@ -1,12 +1,12 @@
 package com.sumit.emailservice.client;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sumit.emailservice.dtos.EmailDto;
 import com.sumit.emailservice.utils.EmailUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import javax.mail.Authenticator;
 import javax.mail.PasswordAuthentication;
@@ -62,10 +62,9 @@ public class KafkaConsumerClient {
                     return new PasswordAuthentication(emailUsername, emailPassword);
                 }
             };
-
+            
             Session session = Session.getInstance(props, auth);
             EmailUtil.sendEmail(session, emailDto.getTo(), emailDto.getSubject(), emailDto.getBody());
-
         } catch (Exception e) {
             System.err.println("Error processing Kafka message: " + e.getMessage());
             e.printStackTrace();
